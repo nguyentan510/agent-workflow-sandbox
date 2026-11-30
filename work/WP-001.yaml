@@ -1,0 +1,13 @@
+id: WP-001
+goal: "Thêm hàm add(a, b) trả về tổng hai số, ném TypeError nếu đối số không phải số hữu hạn"
+owns:
+  - src/add.js
+  - test/add.test.js
+verify:
+  - "npm test"
+done:
+  - "add(2, 3) === 5 và add(-1, 1) === 0"
+  - "add('2', 3) và add(NaN, 1) ném TypeError"
+  - "Không đổi file ngoài owns (CI scope xanh)"
+ask_before:
+  - "Thêm dependency"

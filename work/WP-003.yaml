@@ -1,0 +1,14 @@
+id: WP-003
+goal: "Thêm hàm sum(numbers) cộng một mảng số bằng add của src/add.js; mảng rỗng trả 0"
+depends: [WP-001]
+owns:
+  - src/sum.js
+  - test/sum.test.js
+verify:
+  - "npm test"
+done:
+  - "sum([1, 2, 3]) === 6 và sum([]) === 0"
+  - "Dùng add từ src/add.js, không tự cộng lại"
+  - "Không đổi file ngoài owns (CI scope xanh)"
+ask_before:
+  - "Sửa src/add.js"

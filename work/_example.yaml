@@ -1,0 +1,19 @@
+# Ví dụ file gói. Đặt tên file trùng id: work/WP-002.yaml. File bắt đầu bằng "_" không được kiểm.
+id: WP-002
+goal: "Thêm endpoint GET /health trả về status, version và uptime_s"
+depends: [WP-001]
+owns:
+  - src/routes/health.ts
+  - test/routes/health.test.ts
+verify:
+  - "npm test -- test/routes/health.test.ts"
+  - "npm run lint"
+done:
+  - "GET /health trả 200 với status, version và uptime_s"
+  - "Không đổi file ngoài owns (CI scope xanh)"
+context:
+  - "docs/adr/0003-observability.md: định dạng phản hồi health đã chốt"
+ask_before:
+  - "Thêm dependency mới"
+  - "Sửa src/server.ts để đăng ký route"
+human_gate: null

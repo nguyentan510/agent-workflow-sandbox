@@ -1,0 +1,13 @@
+id: WP-002
+goal: "Thêm hàm slugify(text) đổi chuỗi tiếng Việt thành slug ASCII viết thường, nối bằng dấu gạch ngang"
+owns:
+  - src/slugify.js
+  - test/slugify.test.js
+verify:
+  - "npm test"
+done:
+  - "slugify('Xin chào Việt Nam') === 'xin-chao-viet-nam'"
+  - "Chữ đ và Đ thành d; bỏ dấu câu; không có gạch ngang ở đầu, cuối hoặc lặp"
+  - "Không đổi file ngoài owns (CI scope xanh)"
+ask_before:
+  - "Thêm dependency"
